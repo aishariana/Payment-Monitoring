@@ -289,3 +289,14 @@ CREATE POLICY "audit_logs_admin_select" ON public.audit_logs
   FOR SELECT USING (public.is_super_admin());
 CREATE POLICY "audit_logs_admin_delete" ON public.audit_logs
   FOR DELETE USING (public.is_super_admin());
+
+-- ============================================================================
+-- Schema, Table, Sequence & Function Privileges
+-- ============================================================================
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated, service_role;
